@@ -274,7 +274,7 @@ $("throwF").addEventListener("submit",async e=>{e.preventDefault();
  const paint=()=>{box.innerHTML=list.map((n,i)=>`<li role="option" data-i="${i}" aria-selected="${i===at}">${esc(n)}</li>`).join("");box.hidden=!list.length;inp.setAttribute("aria-expanded",String(!!list.length))};
  const pickS=i=>{inp.value=list[i];hide();inp.focus()};
  inp.addEventListener("input",()=>{const q=nrm(inp.value);if(q.length<3)return hide();
-   const d=days[today]||{th:[]};list=(T?T.names:[]).filter(n=>nrm(n).includes(q)&&!d.th.some(t=>t[0]===n)).slice(0,6);at=-1;paint()});
+   const d=days[today]||{th:[]};list=(T?T.names:[]).map(n=>Array.isArray(n)?n:[n]).filter(ns=>ns.some(n=>nrm(n).includes(q))&&!d.th.some(t=>t[0]===ns[0])).map(ns=>ns[0]).slice(0,8);at=-1;paint()});
  inp.addEventListener("keydown",e=>{if(box.hidden)return;
    if(e.key==="ArrowDown"){e.preventDefault();at=(at+1)%list.length;paint()}
    else if(e.key==="ArrowUp"){e.preventDefault();at=(at-1+list.length)%list.length;paint()}
