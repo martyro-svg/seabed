@@ -1,9 +1,11 @@
 // Cloudflare Worker settings for Seabed.
+// The cron trigger runs every minute to keep running TV shows and the people lists up to date.
 // Your D1 database is already filled in below.
 {
   "name": "seabed",
   "main": "server.js",
   "compatibility_date": "2025-01-01",
+  "triggers": { "crons": ["* * * * *"] },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
