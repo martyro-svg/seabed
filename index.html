@@ -329,7 +329,7 @@ function renderParty(){
     const key=d=>d&&d.n?[d.done?0:1,d.rem,d.n]:[2,1e9,9];
     const arr=list.map(m=>({m,d:m.days[today]})).sort((a,c)=>{const x=key(a.d),y=key(c.d);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]});
     rows=`<table><thead><tr><th>#</th><th>Diver</th><th class="n">Left</th><th class="n">Dives</th><th class="n">Pts</th></tr></thead><tbody>`+arr.map((x,i)=>{const d=x.d,has=d&&d.n;
-      const ans=!has?"Hasn't dived yet":d.th?d.th.map(t=>(t[2]?"✕ ":"")+esc(t[0])).join(", "):"Answers hidden until you finish";
+      const ans=!has?"Hasn't dived yet":x.m.me&&d.th?d.th.map(t=>(t[2]?"✕ ":"")+esc(t[0])).join(", "):`${d.n} dive${d.n>1?"s":""} used${d.busts?` · ${d.busts} crash${d.busts>1?"es":""}`:""} · answers secret`;
       return`<tr class="${x.m.me?"me":""}"><td class="rk">${has?i+1:"–"}</td><td>${esc(x.m.name)}${has&&!d.done?' <span class="mute small">· diving</span>':""}<div class="ans">${ans}</div></td><td class="n">${has?d.rem+" m":"—"}</td><td class="n">${has?d.n:"—"}</td><td class="n">${has&&d.done?d.pts:"—"}</td></tr>`}).join("")+`</tbody></table>`;
   }else{
     const arr=list.map(m=>{const ds=Object.entries(m.days).filter(([k,d])=>k>=party.since&&d.done);return{m,p:ds.reduce((s,[,d])=>s+d.pts,0),n:ds.length,co:ds.filter(([,d])=>d.rem===0).length}}).sort((a,c)=>c.p-a.p||c.co-a.co);

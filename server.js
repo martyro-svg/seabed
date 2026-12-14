@@ -3,7 +3,7 @@ var CATS = [
   { t: "Elements by atomic number", u: "Each element is worth its atomic number.", r: [150, 301], i: [["Hydrogen", 1], ["Helium", 2], ["Lithium", 3], ["Carbon", 6], ["Nitrogen", 7], ["Oxygen", 8], ["Fluorine", 9], ["Neon", 10], ["Sodium", 11], ["Magnesium", 12], ["Aluminium", 13], ["Silicon", 14], ["Phosphorus", 15], ["Sulfur", 16], ["Chlorine", 17], ["Argon", 18], ["Potassium", 19], ["Calcium", 20], ["Titanium", 22], ["Chromium", 24], ["Manganese", 25], ["Iron", 26], ["Cobalt", 27], ["Nickel", 28], ["Copper", 29], ["Zinc", 30], ["Arsenic", 33], ["Bromine", 35], ["Krypton", 36], ["Silver", 47], ["Tin", 50], ["Iodine", 53], ["Xenon", 54], ["Tungsten", 74], ["Platinum", 78], ["Gold", 79], ["Mercury", 80], ["Lead", 82], ["Radon", 86], ["Radium", 88], ["Uranium", 92], ["Plutonium", 94], ["Einsteinium", 99], ["Nobelium", 102], ["Oganesson", 118]] },
   { t: "Painters by age at death", u: "Each painter is worth the age they died at.", r: [150, 260], i: [["Vincent van Gogh", 37], ["Pablo Picasso", 91], ["Frida Kahlo", 47], ["Claude Monet", 86], ["Rembrandt", 63], ["Leonardo da Vinci", 67], ["Michelangelo", 88], ["Raphael", 37], ["Salvador Dal\xED", 84], ["Fernando Botero", 91], ["Gustav Klimt", 55], ["Henri Matisse", 84], ["Pierre-Auguste Renoir", 78], ["Paul C\xE9zanne", 67], ["Caravaggio", 38], ["Francisco Goya", 82], ["Diego Vel\xE1zquez", 61], ["Andy Warhol", 58], ["Jean-Michel Basquiat", 27], ["Ren\xE9 Magritte", 68], ["Edvard Munch", 80], ["Johannes Vermeer", 43], ["Edgar Degas", 83], ["\xC9douard Manet", 51], ["Paul Gauguin", 54], ["Wassily Kandinsky", 77], ["Jackson Pollock", 44], ["Henri de Toulouse-Lautrec", 36]] },
   { t: "Country calling codes", u: "Each country is worth its phone code (+57 \u2192 57). Watch out for the three-digit ones!", r: [150, 251], i: [["Colombia", 57], ["Mexico", 52], ["Argentina", 54], ["Brazil", 55], ["Chile", 56], ["Peru", 51], ["Venezuela", 58], ["Cuba", 53], ["Ecuador", 593], ["Spain", 34], ["France", 33], ["Italy", 39], ["Germany", 49], ["United Kingdom", 44], ["Portugal", 351], ["Netherlands", 31], ["Belgium", 32], ["Switzerland", 41], ["Austria", 43], ["Sweden", 46], ["Norway", 47], ["Denmark", 45], ["Poland", 48], ["Greece", 30], ["Hungary", 36], ["Romania", 40], ["Russia", 7], ["United States", 1], ["Japan", 81], ["China", 86], ["India", 91], ["South Korea", 82], ["Australia", 61], ["New Zealand", 64], ["Philippines", 63], ["Indonesia", 62], ["Malaysia", 60], ["Thailand", 66], ["Vietnam", 84], ["Turkey", 90], ["Iran", 98], ["Pakistan", 92], ["Egypt", 20], ["South Africa", 27], ["Morocco", 212], ["Nigeria", 234], ["Ghana", 233], ["Kenya", 254], ["Guatemala", 502], ["Costa Rica", 506], ["Panama", 507], ["Bolivia", 591], ["Paraguay", 595], ["Uruguay", 598], ["Ireland", 353], ["Iceland", 354], ["Finland", 358], ["Saudi Arabia", 966], ["United Arab Emirates", 971], ["Israel", 972]] },
-  { t: "US presidents by number", u: "Each president is worth their number in office (Lincoln was the 16th).", r: [150, 175], i: [["George Washington", 1], ["John Adams", 2], ["Thomas Jefferson", 3], ["James Madison", 4], ["James Monroe", 5], ["Andrew Jackson", 7], ["Abraham Lincoln", 16], ["Ulysses S. Grant", 18], ["Theodore Roosevelt", 26], ["Woodrow Wilson", 28], ["Herbert Hoover", 31], ["Franklin D. Roosevelt", 32], ["Harry Truman", 33], ["Dwight Eisenhower", 34], ["John F. Kennedy", 35], ["Lyndon B. Johnson", 36], ["Richard Nixon", 37], ["Gerald Ford", 38], ["Jimmy Carter", 39], ["Ronald Reagan", 40], ["George H. W. Bush", 41], ["Bill Clinton", 42], ["George W. Bush", 43], ["Barack Obama", 44], ["Joe Biden", 46]] },
+  { t: "US presidents by number", u: "Each president is worth their number in office (Lincoln was the 16th). Trump and Cleveland served twice, so each counts twice.", r: [150, 175], i: [["George Washington", 1], ["John Adams", 2], ["Thomas Jefferson", 3], ["James Madison", 4], ["James Monroe", 5], ["John Quincy Adams", 6], ["Andrew Jackson", 7], ["Martin Van Buren", 8], ["William Henry Harrison", 9], ["John Tyler", 10], ["James K. Polk", 11], ["Zachary Taylor", 12], ["Millard Fillmore", 13], ["Franklin Pierce", 14], ["James Buchanan", 15], ["Abraham Lincoln", 16], ["Andrew Johnson", 17], ["Ulysses S. Grant", 18], ["Rutherford B. Hayes", 19], ["James A. Garfield", 20], ["Chester A. Arthur", 21], ["Grover Cleveland (1st term)", 22], ["Benjamin Harrison", 23], ["Grover Cleveland (2nd term)", 24], ["William McKinley", 25], ["Theodore Roosevelt", 26], ["William Howard Taft", 27], ["Woodrow Wilson", 28], ["Warren G. Harding", 29], ["Calvin Coolidge", 30], ["Herbert Hoover", 31], ["Franklin D. Roosevelt", 32], ["Harry Truman", 33], ["Dwight Eisenhower", 34], ["John F. Kennedy", 35], ["Lyndon B. Johnson", 36], ["Richard Nixon", 37], ["Gerald Ford", 38], ["Jimmy Carter", 39], ["Ronald Reagan", 40], ["George H. W. Bush", 41], ["Bill Clinton", 42], ["George W. Bush", 43], ["Barack Obama", 44], ["Donald Trump (1st term)", 45], ["Joe Biden", 46], ["Donald Trump (2nd term)", 47]] },
   { t: "Composers by age at death", u: "Each composer is worth the age they died at.", r: [151, 251], i: [["Wolfgang Amadeus Mozart", 35], ["Ludwig van Beethoven", 56], ["Johann Sebastian Bach", 65], ["Fr\xE9d\xE9ric Chopin", 39], ["Franz Schubert", 31], ["Antonio Vivaldi", 63], ["George Frideric Handel", 74], ["Pyotr Tchaikovsky", 53], ["Giuseppe Verdi", 87], ["Joseph Haydn", 77], ["Johannes Brahms", 63], ["Gustav Mahler", 50], ["Claude Debussy", 55], ["Franz Liszt", 74], ["Richard Wagner", 69], ["Giacomo Puccini", 65], ["Maurice Ravel", 62], ["Igor Stravinsky", 88], ["Sergei Rachmaninoff", 69], ["George Gershwin", 38]] },
   { t: "Summer Olympic host cities", u: "Each city is worth the last two digits of the year it hosted (Barcelona 1992 \u2192 92). Only cities that hosted once.", r: [150, 241], i: [["Antwerp", 20], ["Amsterdam", 28], ["Berlin", 36], ["Helsinki", 52], ["Melbourne", 56], ["Rome", 60], ["Mexico City", 68], ["Munich", 72], ["Montreal", 76], ["Moscow", 80], ["Seoul", 88], ["Barcelona", 92], ["Atlanta", 96], ["Sydney", 0], ["Beijing", 8], ["Rio de Janeiro", 16]] },
   { t: "International goals", u: "Each player is worth the goals he scored for his national team (retired players only).", r: [150, 300], i: [["Ali Daei", 108], ["Ferenc Pusk\xE1s", 84], ["Pel\xE9", 77], ["S\xE1ndor Kocsis", 75], ["Miroslav Klose", 71], ["Luis Su\xE1rez", 69], ["Gerd M\xFCller", 68], ["Robbie Keane", 68], ["Didier Drogba", 65], ["Ronaldo Naz\xE1rio", 62], ["Zlatan Ibrahimovi\u0107", 62], ["David Villa", 59], ["Edinson Cavani", 58], ["Olivier Giroud", 57], ["Clint Dempsey", 57], ["Landon Donovan", 57], ["Gabriel Batistuta", 56], ["Samuel Eto'o", 56], ["Rom\xE1rio", 55], ["Jan Koller", 55], ["Wayne Rooney", 53], ["Javier Hern\xE1ndez", 52], ["Hakan \u015E\xFCk\xFCr", 51], ["Thierry Henry", 51], ["Asamoah Gyan", 51], ["Robin van Persie", 50], ["Tim Cahill", 50]] },
@@ -61,14 +61,16 @@ function puzzle(k) {
   return cache[k] = { n, c, start: s };
 }
 var norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-function matchAnswer(c, text) {
+function matchAll(c, text) {
   const q = norm(text);
-  if (!q) return null;
-  if (q === "aluminum") return c.i.find((x) => x[0] === "Aluminium") || null;
-  let hit = c.i.find((x) => norm(x[0]) === q);
-  if (hit) return hit;
-  const m = c.i.filter((x) => norm(x[0].split(" ").pop()) === q || q.length >= 4 && norm(x[0]).startsWith(q));
-  return m.length === 1 ? m[0] : null;
+  if (!q) return [];
+  if (q === "aluminum") return c.i.filter((x) => x[0] === "Aluminium");
+  const exact = c.i.filter((x) => norm(x[0]) === q);
+  if (exact.length) return exact;
+  return c.i.filter((x) => {
+    const base = x[0].replace(/\s*\(.*\)$/, "");
+    return norm(base.split(" ").pop()) === q || norm(base) === q || q.length >= 4 && norm(x[0]).startsWith(q);
+  });
 }
 var remOf = (d) => d.th.reduce((r, t) => t[2] ? r : r - t[1], d.s);
 var isDone = (d) => !!d && (d.th.length >= 5 || remOf(d) === 0);
@@ -113,7 +115,7 @@ function validDay(day) {
   return diff >= -1 && diff <= 1;
 }
 var summary = (d, withAnswers) => {
-  const s = { rem: remOf(d), n: d.th.length, done: isDone(d), pts: isDone(d) ? pts(d) : null };
+  const s = { rem: remOf(d), n: d.th.length, busts: d.th.filter((x) => x[2]).length, done: isDone(d), pts: isDone(d) ? pts(d) : null };
   if (withAnswers) s.th = d.th;
   return s;
 };
@@ -196,8 +198,10 @@ async function handleApi(req, env, path) {
       const row = await env.DB.prepare("SELECT start, throws FROM days WHERE user_id = ? AND day = ?").bind(me.id, day).first();
       const d = row ? { s: row.start, th: JSON.parse(row.throws) } : { s: P.start, th: [] };
       if (isDone(d)) return bad("You've finished today's dive.", 409);
-      const hit = matchAnswer(P.c, answer);
-      if (!hit) return bad("That's not in today's water \u2014 pick one from the list. No dive used.");
+      const all = matchAll(P.c, answer);
+      if (all.length > 1) return bad("More than one answer matches that \u2014 pick the exact one from the suggestions. No dive used.");
+      const hit = all[0];
+      if (!hit) return bad("That's not in today's water \u2014 try another answer. No dive used.");
       if (d.th.some((t) => t[0] === hit[0])) return bad("You already used that one.");
       const before = JSON.stringify(d.th);
       d.th.push([hit[0], hit[1], hit[1] > remOf(d) ? 1 : 0]);
@@ -253,13 +257,11 @@ async function handleApi(req, env, path) {
       if (!p) return bad("You're not in that party.", 403);
       const mem = (await env.DB.prepare("SELECT u.id, u.nick, u.username FROM members m JOIN users u ON u.id = m.user_id WHERE m.code = ?").bind(code).all()).results;
       const rows = (await env.DB.prepare("SELECT user_id, day, start, throws FROM days WHERE user_id IN (SELECT user_id FROM members WHERE code = ?) AND day >= ?").bind(code, p.created_day < day ? p.created_day : day).all()).results;
-      const mine = rows.find((r) => r.user_id === me.id && r.day === day);
-      const iFinished = mine ? isDone({ s: mine.start, th: JSON.parse(mine.throws) }) : false;
       const members = mem.map((u) => ({ name: u.nick || u.username, me: u.id === me.id, days: {} }));
       const byId = Object.fromEntries(mem.map((u, i) => [u.id, members[i]]));
       for (const r of rows) {
         const d = { s: r.start, th: JSON.parse(r.throws) };
-        byId[r.user_id].days[r.day] = summary(d, r.day === day && (iFinished || r.user_id === me.id));
+        byId[r.user_id].days[r.day] = summary(d, r.day === day && r.user_id === me.id);
       }
       return json({ code, name: p.name, since: p.created_day, members });
     }
