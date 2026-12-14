@@ -1,0 +1,19 @@
+// Cloudflare Worker settings for Seabed.
+// Your D1 database is already filled in below.
+{
+  "name": "seabed",
+  "main": "server.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "seabed",
+      "database_id": "0d574397-2234-40ad-b2e3-bdd22c560291"
+    }
+  ]
+}

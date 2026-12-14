@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seabed — daily dive trivia</title>
+<meta name="description" content="A daily trivia dive: five answers to reach the seabed exactly. Play with friends in parties.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful game night, calm underwater mood.
+   IDEA: a dive log next to a cross-section of the ocean.
+   PICTURE: a tall sea column, surface to rocky seabed, the diver dropping with each answer.
+   COLOUR and TYPE: deep navy to teal water, coral for rocks/busts, sunny yellow diver and numbers; Anton numbers, Rubik text.
+   LAYOUT: ocean + dive log first screen, then party standings, then rules. */
+:root{color-scheme:dark;--bg:#061a33;--panel:#0b2647;--line:#1d4673;--ink:#eef6fb;--mute:#9fc0d6;--cor:#ff6b6b;--tea:#2ec4b6;--yel:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05}
+h2{font-size:32px;margin:0 0 14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+button{background:var(--yel);color:#1a1a1a;border:0;padding:0 18px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+input{background:#041327;color:var(--ink);border:1.5px solid var(--line);padding:0 14px;width:100%}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding:18px max(5vw,16px) 0;max-width:1180px;margin:0 auto}
+header h1{font-size:44px;margin:0;color:var(--yel)}
+header h1 span{color:var(--tea)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.meta b{color:var(--ink);font-weight:500}
+</style>
+<header>
+  <h1>SEA<span>BED</span></h1>
+  <div class="meta"><span>Day <b id="dayNo">1</b></span><span>New dive in <b id="cd">--:--:--</b></span></div>
+</header>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.sea{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:400/560;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.sea svg{width:100%;height:100%;display:block}
+#diver{transition:transform .9s cubic-bezier(.3,1.2,.4,1)}
+.bub{animation:rise 3.5s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:.8}to{transform:translateY(-120px);opacity:0}}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.cat{font-size:14px;color:var(--mute);margin:0}
+.catT{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 2px;text-wrap:balance}
+.rem{display:flex;align-items:flex-end;gap:14px;margin:14px 0 8px;flex-wrap:wrap}
+.rem .num{font-size:clamp(72px,12vw,120px);color:var(--yel)}
+.rem .num small{font-size:.4em;color:var(--mute)}
+.rem>small{color:var(--mute);padding-bottom:14px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.slot{border:1.5px dashed var(--line);border-radius:10px;padding:8px 6px;min-height:64px;text-align:center;font-size:13px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.slot b{font-family:Anton,Impact,sans-serif;font-size:22px;font-weight:400}
+.slot.hit{border-style:solid;border-color:var(--tea);background:rgba(46,196,182,.14)}
+.slot.bust{border-style:solid;border-color:var(--cor);background:rgba(255,107,107,.14)}
+.slot.bust b{color:var(--cor);text-decoration:line-through}
+.throw{display:flex;gap:8px;position:relative}.throw button{flex:none}
+#sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:4px;background:#041327;border:1.5px solid var(--line);border-radius:10px;box-shadow:0 12px 24px rgba(0,0,0,.4)}
+#sug li{padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+#sug li[aria-selected=true],#sug li:hover{background:var(--line)}
+#msg{min-height:26px;margin:10px 0 0;font-size:15px}
+.done{margin-top:14px;padding-top:14px;border-top:1.5px solid var(--line)}
+.done .num{font-size:36px;color:var(--yel)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.sea{max-width:320px}}
+@media(max-width:420px){.slot{font-size:11px;min-height:56px}.slot b{font-size:18px}}
+</style>
+<section class="band" style="padding-top:20px">
+ <div class="wrap play">
+  <div class="sea"><svg id="sea" viewBox="0 0 400 560" role="img" aria-label="Ocean cross-section showing your dive"></svg></div>
+  <div class="card">
+    <p class="cat">Today's category</p>
+    <div class="catT" id="catT">Loading…</div>
+    <p class="mute small" id="catU" style="margin:0"></p>
+    <div class="rem"><span class="num" id="rem">—</span><small id="remL">metres to the seabed</small></div>
+    <div class="slots" id="slots"></div>
+    <form class="throw" id="throwF" autocomplete="off">
+      <input id="ans" placeholder="Type an answer…" aria-label="Your answer" autocomplete="off" spellcheck="false" role="combobox" aria-controls="sug" aria-expanded="false">
+      <ul id="sug" role="listbox" hidden></ul>
+      <button id="throwB">Dive</button>
+    </form>
+    <p id="msg" role="status"></p>
+    <div id="done" class="done" hidden></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.party{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{flex:none;background:transparent;color:var(--ink);border:1.5px solid var(--line);min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.me td{background:rgba(255,210,63,.08)}
+.rk{font-family:Anton,Impact,sans-serif;font-size:20px;color:var(--yel);width:36px}
+.ans{font-size:13px;color:var(--mute)}
+.code{font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.12em;color:var(--yel)}
+.side .card+.card{margin-top:16px}
+.side label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+@media(max-width:860px){.party{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:#04122a" id="parties">
+ <div class="wrap">
+  <h2>Your parties</h2>
+  <div class="party">
+   <div>
+    <div class="tabs" id="ptabs"></div>
+    <div class="card" id="pboard"><p class="mute" style="margin:0">Loading…</p></div>
+   </div>
+   <div class="side">
+    <div class="card" id="acct">
+      <form id="authF" autocomplete="on">
+        <label for="un">Sign in to save your dives and join parties</label>
+        <input id="un" name="username" autocomplete="username" placeholder="Username" maxlength="20" style="margin-bottom:8px">
+        <input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" maxlength="100" style="margin-bottom:10px">
+        <div class="row"><button id="inB" type="submit">Sign in</button><button class="ghost" id="upB" type="button">Create account</button></div>
+      </form>
+      <div id="who" hidden>
+        <div class="row" style="justify-content:space-between;margin-bottom:12px"><span>Signed in as <b id="whoN"></b></span><button class="ghost" id="outB">Log out</button></div>
+        <label for="nick">Your name on the boards</label>
+        <div class="row"><input id="nick" maxlength="24" style="flex:1"><button class="ghost" id="nickB">Save</button></div>
+      </div>
+      <p id="amsg" class="small" style="margin:10px 0 0;min-height:22px" role="status"></p>
+    </div>
+    <div class="card">
+      <label for="pname">Start a party</label>
+      <div class="row"><input id="pname" maxlength="30" placeholder="Party name, e.g. Friday crew" style="flex:1"><button id="mkB">Create</button></div>
+      <label for="pcode" style="margin-top:16px">Join with a code</label>
+      <div class="row"><input id="pcode" maxlength="6" placeholder="6-letter code" style="flex:1;text-transform:uppercase"><button class="ghost" id="jnB">Join</button></div>
+      <p id="pmsg" class="small" style="margin:10px 0 0;min-height:22px" role="status"></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rules div{border-top:3px solid var(--tea);padding-top:12px}
+.rules b{display:block;margin-bottom:4px}
+@media(max-width:860px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>How to play</h2>
+  <div class="rules">
+   <div><b>One dive a day</b><span class="mute">Every day has a numeric category and its own starting depth. Everyone dives the same water.</span></div>
+   <div><b>Five dives</b><span class="mute">Each answer takes you that many metres deeper. Each answer can be used once.</span></div>
+   <div><b>Hit the rocks, bounce back</b><span class="mute">Dive past the seabed and you bounce back to where you were — that answer and that dive are lost. Touch the seabed exactly to finish.</span></div>
+   <div><b>Points</b><span class="mute">Touchdown = 100 + 10 per unused dive. Otherwise 80 minus the metres left (never below 0). Points add up for the party season.</span></div>
+  </div>
+ </div>
+</section>
+
+
+<script type="module">
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const remOf=d=>d.th.reduce((r,t)=>t[2]?r:r-t[1],d.s);
+const isDone=d=>!!d&&(d.th.length>=5||remOf(d)===0);
+const pts=d=>{if(!d||!d.th.length)return 0;const r=remOf(d);return r===0?100+10*(5-d.th.length):Math.max(0,80-r)};
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api=async(path,data)=>{const r=await fetch("/api/"+path,data===undefined?{credentials:"same-origin"}:{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||"Couldn't reach the server.");return j};
+
+let today=keyOf(new Date()),T=null,sol=null; // T = today's board from the server (no answer values)
+let acct=null;            // {username,nick} when signed in
+let days={};              // my dives {day:{s,th}}
+let parties=[],sel=null,view="today",party=null,busy=false;
+async function loadToday(){
+  try{const j=await api("today?day="+today);if(j.day===today){T=j;sol=null;drawSea();renderPlay(false)}}
+  catch(e){flash("Couldn't load today's dive — check your connection and refresh.",true)}}
+
+// ---------- ocean ----------
+const TOP=70,BED=500;
+const yOf=(depth,S)=>TOP+(depth/S)*(BED-TOP);
+const xOf=i=>i<0?200:(i%2?270:130);
+function drawSea(){
+  let g=`<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset=".18" stop-color="#1781b0"/><stop offset=".6" stop-color="#0b3c78"/><stop offset="1" stop-color="#05173a"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffb27a"/></linearGradient>
+  <linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#9c3346"/></linearGradient></defs>
+  <rect width="400" height="${TOP}" fill="url(#sky)"/><circle cx="330" cy="38" r="20" fill="#fff3c4"/>
+  <rect y="${TOP}" width="400" height="${560-TOP}" fill="url(#w)"/>
+  <path d="M0 ${TOP} Q25 ${TOP-6} 50 ${TOP} T100 ${TOP} T150 ${TOP} T200 ${TOP} T250 ${TOP} T300 ${TOP} T350 ${TOP} T400 ${TOP} V${TOP+8} H0Z" fill="#7fe3dc" opacity=".7"/>
+  <g fill="#fff" opacity=".07">${[0,1,2,3].map(i=>`<path d="M${60+i*90} ${TOP} L${20+i*90} 560 L${70+i*90} 560 Z"/>`).join("")}</g>
+  <g id="ruler"></g>`;
+  // kelp + fish
+  for(let i=0;i<6;i++){const x=20+i*72+(i%2)*14,h=60+(i*37)%70;g+=`<path d="M${x} ${BED+8} q-10 ${-h/3} 0 ${-h/1.6} q10 ${-h/4} 0 ${-h}" stroke="#1f9e7a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`}
+  [[60,170,1],[320,260,-1],[90,360,1],[300,420,-1]].forEach(([x,y,d])=>g+=`<g transform="translate(${x} ${y}) scale(${d} 1)" opacity=".55"><ellipse rx="12" ry="6" fill="#ffd23f"/><path d="M-10 0 l-9 -6 v12z" fill="#ffd23f"/></g>`);
+  // seabed rocks
+  g+=`<path d="M0 ${BED+4} Q40 ${BED-14} 80 ${BED} Q120 ${BED-20} 170 ${BED-2} Q220 ${BED-16} 260 ${BED} Q310 ${BED-22} 350 ${BED-2} Q380 ${BED-10} 400 ${BED} V560 H0Z" fill="url(#rk)"/>
+  <path d="M0 ${BED+26} Q100 ${BED+14} 200 ${BED+28} T400 ${BED+22} V560 H0Z" fill="#6e2338" opacity=".7"/>
+  <text x="392" y="${BED+44}" text-anchor="end" fill="#ffd9d0" font-family="Rubik" font-size="13">Seabed</text>
+  <g id="diver"><g class="bub" fill="none" stroke="#dff6ff" stroke-width="1.5"><circle cx="8" cy="-24" r="3"/><circle cx="14" cy="-40" r="2"/><circle cx="6" cy="-56" r="2.5"/></g>
+   <rect x="-16" y="-9" width="10" height="24" rx="4" fill="#c9d6df"/>
+   <ellipse cx="0" cy="4" rx="11" ry="17" fill="#ffd23f"/><circle cx="0" cy="-16" r="9" fill="#ffd23f"/>
+   <rect x="-3" y="-21" width="12" height="9" rx="3" fill="#0b2647" stroke="#eef6fb" stroke-width="2"/>
+   <path d="M-6 20 l-8 16 h9z M6 20 l8 16 h-9z" fill="#ff6b6b"/></g><g id="path"></g>`;
+  $("sea").innerHTML=g;
+}
+function drawDive(d,anim){
+  const S=d.s,ru=$("ruler"),pa=$("path"),dv=$("diver");if(!ru)return;
+  const step=S>200?50:25;let r="";
+  for(let m=step;m<S;m+=step){const y=yOf(m,S);r+=`<line x1="0" x2="14" y1="${y}" y2="${y}" stroke="#bfe6ff" opacity=".5"/><text x="18" y="${y+4}" fill="#bfe6ff" opacity=".7" font-family="Rubik" font-size="11">${m} m</text>`}
+  r+=`<text x="18" y="${TOP+16}" fill="#eef6fb" font-family="Rubik" font-size="12">0 m · start</text><text x="18" y="${BED-26}" fill="#ffd9d0" font-family="Rubik" font-size="12">${S} m</text>`;
+  ru.innerHTML=r;
+  let depth=0,pts_=[[200,TOP-14]],p="",k=0,ly=-99;
+  d.th.forEach((t,i)=>{
+    if(t[2]){const y=yOf(depth,S),x=pts_[pts_.length-1][0];p+=`<path d="M${x} ${y} L${x+18} ${BED-6} L${x+36} ${y}" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="4 5" fill="none"/><text x="${x+40}" y="${(y+BED)/2}" fill="#ff9c9c" font-family="Rubik" font-size="11">✕ ${esc(t[0])}</text>`;return}
+    depth+=t[1];const x=xOf(k++),y=yOf(depth,S),[px,py]=pts_[pts_.length-1];
+    p+=`<path d="M${px} ${py} Q${(px+x)/2} ${(py+y)/2-10} ${x} ${y}" stroke="#ffd23f" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/><circle cx="${x}" cy="${y}" r="4" fill="#ffd23f"/><text x="${x>200?x-26:x+26}" y="${ly=Math.max(y-8,ly+15)}" text-anchor="${x>200?"end":"start"}" fill="#eef6fb" stroke="#061a33" stroke-width="3" paint-order="stroke" font-family="Rubik" font-size="12">${esc(t[0])} · ${t[1]}</text>`;
+    pts_.push([x,y]);
+  });
+  pa.innerHTML=p;
+  const [cx,cy]=pts_[pts_.length-1];const to=`translate(${cx}px,${cy+(depth===S?-38:20)}px)`;
+  const last=d.th[d.th.length-1];
+  if(anim&&last&&last[2]&&dv.animate){dv.style.transition="none";dv.style.transform=to;
+    dv.animate([{transform:to},{transform:`translate(${cx+18}px,${BED-24}px)`,offset:.45},{transform:`translate(${cx+12}px,${BED-34}px) rotate(18deg)`,offset:.55},{transform:to}],{duration:1400,easing:"ease-in-out"})}
+  else{if(!anim)dv.style.transition="none";dv.style.transform=to;if(!anim)requestAnimationFrame(()=>dv.style.transition="")}
+}
+
+
+// ---------- play ----------
+function renderPlay(anim){
+  if(!T){$("ans").disabled=$("throwB").disabled=true;return}
+  const d=days[today]||{s:T.start,th:[]};
+  $("dayNo").textContent=T.n;$("catT").textContent=T.title;$("catU").textContent=T.about+" The seabed is at "+T.start+" m.";
+  const r=remOf(d);$("rem").innerHTML=r+"<small> m</small>";$("remL").textContent=r===0?"touched the seabed!":"to the seabed";
+  $("slots").innerHTML=[0,1,2,3,4].map(i=>{const t=d.th[i];if(!t)return`<div class="slot"><span class="mute">Dive ${i+1}</span></div>`;
+    return`<div class="slot ${t[2]?"bust":"hit"}"><b>${t[1]}</b><span>${esc(t[0])}</span></div>`}).join("");
+  const done=isDone(d);$("ans").disabled=done||busy||!acct;$("throwB").disabled=done||busy;
+  $("ans").placeholder=acct?"Type an answer…":"Sign in below to dive";
+  const box=$("done");box.hidden=!done;
+  if(done){const p=pts(d);
+    if(r>0&&!sol&&acct){sol=[];api("solution?day="+today).then(j=>{sol=j.sol;renderPlay(false)}).catch(()=>{})}
+    box.innerHTML=`<div><span class="num">${p}</span> <span class="mute">points today — already on your party boards.</span></div>
+    <p class="small mute" style="margin:8px 0 0">${r===0?`Touched the seabed in ${d.th.length} dive${d.th.length>1?"s":""}.`:`You stopped ${r} m short.${sol&&sol.length?` A perfect dive was possible: ${sol.map(x=>esc(x[0])+" ("+x[1]+")").join(" + ")}.`:""}`} Come back tomorrow for a new dive.</p>`;
+  }
+  drawDive(d,anim);
+}
+function flash(t,isBad){const m=$("msg");m.textContent=t;m.style.color=isBad?"#ff9c9c":"var(--mute)"}
+function told(prev,d){const t=d.th[d.th.length-1];
+  if(t[2])return flash(`Crash! ${t[0]} is ${t[1]} m — the seabed was only ${remOf(prev)} m away. You bounce back and lose that dive.`,true);
+  flash(remOf(d)===0?`${t[0]} = ${t[1]} m. You touched the seabed!`:`${t[0]} = ${t[1]} m down. ${remOf(d)} m to go.`)}
+$("throwF").addEventListener("submit",async e=>{e.preventDefault();
+  if(!acct||!T){flash("Sign in or create an account below to start diving.",true);return $("parties").scrollIntoView({behavior:"smooth"})}
+  const prev=days[today]||{s:T.start,th:[]};if(isDone(prev)||busy)return;const txt=$("ans").value;if(!txt.trim())return;
+  busy=true;$("throwB").disabled=true;
+  try{const j=await api("throw",{day:today,answer:txt});days[today]=j.day;$("ans").value="";told(prev,j.day);renderPlay(true);loadParty()}
+  catch(err){flash(err.message,true)}
+  busy=false;renderPlay(false);
+});
+
+// ---------- suggestions: only after 3 letters in a row that appear in an answer ----------
+{const inp=$("ans"),box=$("sug");let list=[],at=-1;
+ const nrm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const hide=()=>{box.hidden=true;list=[];at=-1;inp.setAttribute("aria-expanded","false")};
+ const paint=()=>{box.innerHTML=list.map((n,i)=>`<li role="option" data-i="${i}" aria-selected="${i===at}">${esc(n)}</li>`).join("");box.hidden=!list.length;inp.setAttribute("aria-expanded",String(!!list.length))};
+ const pickS=i=>{inp.value=list[i];hide();inp.focus()};
+ inp.addEventListener("input",()=>{const q=nrm(inp.value);if(q.length<3)return hide();
+   const d=days[today]||{th:[]};list=(T?T.names:[]).filter(n=>nrm(n).includes(q)&&!d.th.some(t=>t[0]===n)).slice(0,6);at=-1;paint()});
+ inp.addEventListener("keydown",e=>{if(box.hidden)return;
+   if(e.key==="ArrowDown"){e.preventDefault();at=(at+1)%list.length;paint()}
+   else if(e.key==="ArrowUp"){e.preventDefault();at=(at-1+list.length)%list.length;paint()}
+   else if(e.key==="Enter"&&at>=0){e.preventDefault();pickS(at)}
+   else if(e.key==="Escape")hide()});
+ box.addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();pickS(+li.dataset.i)}});
+ inp.addEventListener("blur",()=>setTimeout(hide,120));
+ $("throwF").addEventListener("submit",hide);
+}
+// ---------- account ----------
+function renderAcct(){
+  $("authF").hidden=!!acct;$("who").hidden=!acct;
+  if(acct){$("whoN").textContent=acct.username;$("nick").value=acct.nick||""}
+}
+async function loadMe(){
+  try{const j=await api("me");
+    if(j.user){acct=j.user;
+      days=j.days||{};
+      parties=j.parties||[];if(!parties.some(p=>p.code===sel))sel=parties[0]?.code||null}
+    else{acct=null;parties=[];sel=null}
+  }catch(e){$("amsg").textContent=e.message}
+  renderAcct();renderPlay(false);renderTabs();loadParty();
+}
+async function auth(kind){const u=$("un").value.trim(),p=$("pw").value;
+  if(!u||!p)return $("amsg").textContent="Type a username and password.";
+  $("amsg").textContent=kind==="signup"?"Creating your account…":"Signing in…";
+  try{await api(kind,{username:u,password:p});$("pw").value="";$("amsg").textContent=kind==="signup"?"Welcome aboard! Your dives now save to your account.":"Signed in.";await loadMe();joinFromLink()}
+  catch(e){$("amsg").textContent=e.message}}
+$("authF").addEventListener("submit",e=>{e.preventDefault();auth("login")});
+$("upB").onclick=()=>auth("signup");
+$("outB").onclick=async()=>{try{await api("logout",{})}catch(e){}acct=null;days={};party=null;$("amsg").textContent="Logged out.";loadMe()};
+$("nickB").onclick=async()=>{try{const j=await api("nick",{nick:$("nick").value});acct.nick=j.nick;$("amsg").textContent="Name saved.";loadParty()}catch(e){$("amsg").textContent=e.message}};
+
+// ---------- parties ----------
+function pmsg(t){$("pmsg").textContent=t}
+function renderTabs(){
+  $("ptabs").innerHTML=parties.map(p=>`<button data-c="${esc(p.code)}" aria-pressed="${p.code===sel}">${esc(p.name)}</button>`).join("");
+  $("ptabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel=b.dataset.c;party=null;renderTabs();loadParty()});
+}
+async function loadParty(){
+  if(!acct||!sel){party=null;return renderParty()}
+  try{const j=await api("party/"+sel+"?day="+today);if(j.code===sel)party=j}catch(e){pmsg(e.message)}
+  renderParty();
+}
+function renderParty(){
+  const b=$("pboard");
+  if(!acct){b.innerHTML=`<p style="margin:0 0 6px"><b>Play with friends</b></p><p class="mute" style="margin:0">Make a free account (just a username and password) to dive, then start a party and send the link to your friends. Everyone dives the same water each day.</p>`;return}
+  if(!sel){b.innerHTML=`<p style="margin:0 0 6px"><b>No party yet.</b></p><p class="mute" style="margin:0">Create one and send the invite to your friends, or join theirs with a code.</p>`;return}
+  if(!party){b.innerHTML=`<p class="mute" style="margin:0">Loading party…</p>`;return}
+  const list=party.members,myDone=isDone(days[today]);let rows;
+  if(view==="today"){
+    const key=d=>d&&d.n?[d.done?0:1,d.rem,d.n]:[2,1e9,9];
+    const arr=list.map(m=>({m,d:m.days[today]})).sort((a,c)=>{const x=key(a.d),y=key(c.d);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]});
+    rows=`<table><thead><tr><th>#</th><th>Diver</th><th class="n">Left</th><th class="n">Dives</th><th class="n">Pts</th></tr></thead><tbody>`+arr.map((x,i)=>{const d=x.d,has=d&&d.n;
+      const ans=!has?"Hasn't dived yet":d.th?d.th.map(t=>(t[2]?"✕ ":"")+esc(t[0])).join(", "):"Answers hidden until you finish";
+      return`<tr class="${x.m.me?"me":""}"><td class="rk">${has?i+1:"–"}</td><td>${esc(x.m.name)}${has&&!d.done?' <span class="mute small">· diving</span>':""}<div class="ans">${ans}</div></td><td class="n">${has?d.rem+" m":"—"}</td><td class="n">${has?d.n:"—"}</td><td class="n">${has&&d.done?d.pts:"—"}</td></tr>`}).join("")+`</tbody></table>`;
+  }else{
+    const arr=list.map(m=>{const ds=Object.entries(m.days).filter(([k,d])=>k>=party.since&&d.done);return{m,p:ds.reduce((s,[,d])=>s+d.pts,0),n:ds.length,co:ds.filter(([,d])=>d.rem===0).length}}).sort((a,c)=>c.p-a.p||c.co-a.co);
+    rows=`<table><thead><tr><th>#</th><th>Diver</th><th class="n">Days</th><th class="n">Touchdowns</th><th class="n">Points</th></tr></thead><tbody>`+arr.map((x,i)=>`<tr class="${x.m.me?"me":""}"><td class="rk">${i+1}</td><td>${esc(x.m.name)}</td><td class="n">${x.n}</td><td class="n">${x.co}</td><td class="n"><b>${x.p}</b></td></tr>`).join("")+`</tbody></table>`;
+  }
+  const link=location.origin+location.pathname+"#party-"+party.code;
+  b.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><div><div class="mute small">Invite code</div><span class="code">${esc(party.code)}</span></div>
+   <div class="row"><button class="ghost" id="cpB">Copy invite link</button><button class="ghost" id="lvB">Leave</button></div></div>
+   <div class="tabs"><button id="vT" aria-pressed="${view==="today"}">Today</button><button id="vS" aria-pressed="${view==="season"}">Season</button></div>${rows}
+   <p class="small mute" style="margin:10px 0 0">${list.length} diver${list.length>1?"s":""} · season since ${esc(party.since)}</p>`;
+  $("vT").onclick=()=>{view="today";renderParty()};$("vS").onclick=()=>{view="season";renderParty()};
+  $("cpB").onclick=()=>navigator.clipboard.writeText(`Join my Seabed dive party "${party.name}": ${link}`).then(()=>pmsg("Invite link copied — send it to your friends.")).catch(()=>pmsg("Copy failed — the link is "+link));
+  $("lvB").onclick=async()=>{const lb=$("lvB");if(lb.dataset.sure!=="1"){lb.dataset.sure="1";lb.textContent="Tap to confirm";return}
+    try{await api("party/leave",{code:party.code});sel=null;party=null;await loadMe()}catch(e){pmsg(e.message)}};
+}
+$("mkB").onclick=async()=>{if(!acct)return pmsg("Sign in first to create a party.");const n=$("pname").value.trim();if(!n)return pmsg("Give your party a name first.");
+  try{const j=await api("party",{name:n,day:today});$("pname").value="";sel=j.code;party=null;await loadMe();pmsg(`Party created! Copy the invite link and send it to your friends.`)}catch(e){pmsg(e.message)}};
+async function join(code){
+  if(!acct)return pmsg("Sign in or create an account first, then press Join.");
+  try{await api("party/join",{code});$("pcode").value="";sel=code;party=null;await loadMe();pmsg("You're in! Scores show up as people dive.");history.replaceState(null,"",location.pathname)}catch(e){pmsg(e.message)}}
+$("jnB").onclick=()=>{const c=$("pcode").value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return pmsg("Codes are 6 letters or numbers.");join(c)};
+function joinFromLink(){const c=(location.hash.match(/^#party-([A-Za-z0-9]{6})$/)||[])[1];if(!c)return;const C=c.toUpperCase();
+  if(parties.some(p=>p.code===C)){sel=C;renderTabs();loadParty();return}
+  $("pcode").value=C;pmsg(acct?"You were invited to a party — press Join.":"You were invited to a party! Create an account or sign in, then press Join.");
+  if(!acct)$("parties").scrollIntoView({behavior:"smooth"})}
+
+// ---------- clock ----------
+function tick(){const now=new Date(),k=keyOf(now);
+  if(k!==today){today=k;T=null;flash("");renderPlay(false);loadToday();loadParty()}
+  const m=new Date(now);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-now)/1000));
+  $("cd").textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60)}
+setInterval(tick,1000);
+setInterval(()=>{if(document.visibilityState==="visible"&&acct&&sel)loadParty()},20000);
+
+// ---------- boot ----------
+drawSea();renderPlay(false);tick();renderAcct();renderParty();loadToday();
+loadMe().then(joinFromLink);
+}
+</script>
+</body>
+</html>
